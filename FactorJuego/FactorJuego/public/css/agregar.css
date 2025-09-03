@@ -1,0 +1,147 @@
+:root {
+  --lv-brown: #4a3520;
+  --lv-tan:   #c19a6b;
+  --lv-cream: #f5f1e4;
+  --lv-gold:  #b0976d;
+  --lv-dark:  #1d1d1d;
+  --lv-white: #ffffff;
+}
+
+/* ------------- RESET BÁSICO ------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ------------- BODY (papel suave) ------------- */
+body {
+  background:
+    linear-gradient(135deg, rgba(0,0,0,.015), rgba(0,0,0,.03)),
+    repeating-linear-gradient(45deg, transparent 0 2px, rgba(0,0,0,.02) 2px 4px);
+  background-color: var(--lv-cream);
+  color: var(--lv-brown);
+  padding: 30px;
+  line-height: 1.6;
+  display: flex;              /* centrado vertical */
+  justify-content: center;
+}
+
+/* ------------- FORMULARIO “TARJETA” ------------- */
+form {
+  background: var(--lv-white);
+  border-top: 3px solid var(--lv-gold);
+  width: 100%;
+  max-width: 800px;
+  padding: 48px 40px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+  border-radius: 8px;
+}
+
+/* ------------- TÍTULO ------------- */
+h2 {
+  text-align: center;
+  color: var(--lv-brown);
+  margin-bottom: 36px;
+  font-size: 1.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 300;
+  position: relative;
+  padding-bottom: 18px;
+}
+h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--lv-gold) 50%,
+    transparent 100%
+  );
+}
+
+/* ------------- CAMPOS TEXTO & TEXTAREA (Neumorfismo) ------------- */
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 28px;
+  font-size: 1rem;
+  color: var(--lv-dark);
+  background: var(--lv-cream);
+  border: 1px solid var(--lv-cream);
+  border-radius: 8px;
+  transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+  box-shadow:
+    inset 2px 2px 4px rgba(0,0,0,.07),
+    inset -2px -2px 4px rgba(255,255,255,.6);
+}
+
+/* Placeholder dorado */
+input::placeholder,
+textarea::placeholder {
+  color: var(--lv-gold);
+  opacity: .65;
+  letter-spacing: 0.5px;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  background: var(--lv-white);
+  border-color: var(--lv-gold);
+  outline: none;
+  box-shadow:
+    inset 1px 1px 2px rgba(0,0,0,.04),
+    inset -1px -1px 2px rgba(255,255,255,.8),
+    0 0 0 2px rgba(176,151,109,.25);
+}
+
+/* ------------- INPUT FILE ------------- */
+input[type="file"] {
+  display: block;
+  width: 100%;
+  margin-bottom: 28px;
+  padding: 12px 18px;
+  background: var(--lv-cream);
+  border: 1px solid var(--lv-cream);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  box-shadow:
+    inset 2px 2px 4px rgba(0,0,0,.07),
+    inset -2px -2px 4px rgba(255,255,255,.6);
+}
+input[type="file"]:focus-visible {
+  outline: 2px solid var(--lv-gold);
+  outline-offset: 2px;
+}
+
+/* ------------- BOTÓN SUBMIT ------------- */
+button[type="submit"] {
+  display: block;
+  background: var(--lv-brown);
+  color: var(--lv-white);
+  border: none;
+  padding: 16px 46px;
+  margin: 0 auto;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0,0,0,.12);
+  transition: background .3s, transform .2s, box-shadow .2s;
+}
+button[type="submit"]:hover {
+  background: var(--lv-tan);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0,0,0,.14);
+}

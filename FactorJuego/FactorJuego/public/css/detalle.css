@@ -1,0 +1,242 @@
+:root {
+    --lv-brown: #4a3520;
+    --lv-tan: #c19a6b;
+    --lv-cream: #f5f1e4;
+    --lv-gold: #b0976d;
+    --lv-dark: #1d1d1d;
+    --lv-white: #ffffff;
+    --lv-light-brown: #8c7a5b;
+    --lv-beige: #e8e0cc;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--lv-cream);
+    color: var(--lv-brown);
+    line-height: 1.6;
+  }
+  
+  .container {
+    max-width: 900px;
+    padding: 40px 20px;
+  }
+  
+  /* Card styling */
+  .card {
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    margin-bottom: 50px;
+  }
+  
+  .card-img-top {
+    height: 400px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--lv-beige);
+  }
+  
+  .card-body {
+    padding: 40px;
+    background: var(--lv-white);
+  }
+  
+  .card-title {
+    color: var(--lv-brown);
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 15px;
+  }
+  
+  .card-title::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 1px;
+    background-color: var(--lv-gold);
+  }
+  
+  .card-text {
+    color: var(--lv-dark);
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 30px;
+  }
+  
+  .text-muted {
+    color: var(--lv-light-brown) !important;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+  }
+  
+  /* Back button */
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--lv-brown);
+    border: none;
+    padding: 10px 0;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: var(--transition);
+    position: relative;
+    font-weight: 400;
+    box-shadow: none;
+  }
+  
+  .btn-secondary::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background-color: var(--lv-gold);
+    transition: var(--transition);
+  }
+  
+  .btn-secondary:hover {
+    background-color: transparent;
+    color: var(--lv-gold);
+    box-shadow: none;
+  }
+  
+  .btn-secondary:hover::after {
+    width: 100%;
+  }
+  
+  /* Comments section */
+  h4 {
+    color: var(--lv-brown);
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin: 40px 0 25px;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+  }
+  
+  h4::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 1px;
+    background-color: var(--lv-gold);
+  }
+  
+  /* Comment form */
+  form {
+    margin: 30px 0 50px;
+    background: var(--lv-white);
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+  }
+  
+  .form-control {
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid var(--lv-beige);
+    padding: 12px 0;
+    font-size: 1rem;
+    background: transparent;
+    color: var(--lv-dark);
+    transition: var(--transition);
+  }
+  
+  .form-control:focus {
+    box-shadow: none;
+    border-color: var(--lv-gold);
+    background: transparent;
+  }
+  
+  .form-control::placeholder {
+    color: var(--lv-light-brown);
+    opacity: 0.7;
+    font-size: 0.9rem;
+  }
+  
+  textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+  }
+  
+  .btn-primary {
+    background-color: var(--lv-brown);
+    color: var(--lv-white);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 0;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: var(--transition);
+    font-weight: 400;
+    box-shadow: none;
+  }
+  
+  .btn-primary:hover {
+    background-color: var(--lv-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Comment display */
+  .border {
+    border: none !important;
+    border-bottom: 1px solid var(--lv-beige) !important;
+    border-radius: 0 !important;
+    padding: 20px 0 !important;
+    margin-bottom: 20px !important;
+    transition: var(--transition);
+  }
+  
+  .border:hover {
+    background-color: rgba(245, 241, 228, 0.3);
+  }
+  
+  .border strong {
+    color: var(--lv-brown);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  
+  .border p {
+    margin: 10px 0;
+    color: var(--lv-dark);
+  }
+  
+  .border small {
+    font-size: 0.8rem;
+    color: var(--lv-light-brown) !important;
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .card-body {
+      padding: 25px;
+    }
+  
+    .card-img-top {
+      height: 250px;
+    }
+  
+    .card-title {
+      font-size: 1.6rem;
+    }
+  
+    form {
+      padding: 20px;
+    }
+  }
+  

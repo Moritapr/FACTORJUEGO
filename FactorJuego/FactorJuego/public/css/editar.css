@@ -1,0 +1,167 @@
+:root{
+  --lv-brown:#4a3520;
+  --lv-tan:#c19a6b;
+  --lv-cream:#f5f1e4;
+  --lv-gold:#b0976d;
+  --lv-dark:#1d1d1d;
+  --lv-white:#ffffff;
+  --lv-beige:#e8e0cc;
+  --transition:.3s ease;
+}
+
+/* ---------- RESET BÁSICO ---------- */
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Helvetica Neue",Arial,sans-serif;}
+
+/* ---------- BODY (papel suave + centrado) ---------- */
+body{
+  background:
+    linear-gradient(135deg,rgba(0,0,0,.015),rgba(0,0,0,.03)),
+    repeating-linear-gradient(45deg,transparent 0 2px,rgba(0,0,0,.02) 2px 4px);
+  background-color:var(--lv-cream);
+  color:var(--lv-brown);
+  padding:40px;
+  line-height:1.6;
+
+  /* centrado real de título + formulario */
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;        /* título arriba; puedes usar center si prefieres pleno centro */
+  min-height:100vh;                  /* para centrar verticalmente si la página es corta */
+}
+
+/* ---------- TÍTULO ---------- */
+h2{
+  margin-bottom:24px;
+  font-size:22px;                    /* antes 26px */
+  color:var(--lv-dark);
+  letter-spacing:1px;
+  border-bottom:2px solid var(--lv-gold);
+  padding-bottom:10px;
+  font-weight:500;                   /* más sólido que 300 */
+  text-align:center;
+}
+
+/* ---------- TARJETA FORM ---------- */
+form{
+  background:var(--lv-white);
+  border-top:3px solid var(--lv-gold);
+  width:100%;
+  max-width:700px;
+  padding:48px 40px;
+  border-radius:12px;
+  box-shadow:0 8px 30px rgba(0,0,0,.1);
+  transition:var(--transition);
+}
+
+/* ---------- LABELS ---------- */
+label{
+  font-size:.85rem;                  /* ~14px */
+  font-weight:500;                   /* de 600 → 500 */
+  display:block;
+  margin-top:16px;
+  margin-bottom:4px;
+  color:var(--lv-brown);
+}
+
+/* ---------- INPUTS & TEXTAREA (Neumorfismo) ---------- */
+input[type="text"],
+textarea{
+  width:100%;
+  padding:14px 18px;
+  margin-bottom:22px;               /* antes 28px */
+  background:var(--lv-cream);
+  border:1px solid var(--lv-beige);
+  border-radius:8px;
+  font-size:15px;
+  color:var(--lv-dark);
+  transition:var(--transition);
+  box-shadow:
+    inset 2px 2px 4px rgba(0,0,0,.07),
+    inset -2px -2px 4px rgba(255,255,255,.6);
+}
+input::placeholder,
+textarea::placeholder{
+  color:var(--lv-gold);
+  opacity:.65;
+  letter-spacing:.5px;
+}
+input[type="text"]:focus,
+textarea:focus{
+  background:var(--lv-white);
+  border-color:var(--lv-gold);
+  outline:none;
+  box-shadow:
+    inset 1px 1px 2px rgba(0,0,0,.04),
+    inset -1px -1px 2px rgba(255,255,255,.8),
+    0 0 0 2px rgba(176,151,109,.25);
+}
+
+/* ---------- INPUT FILE ---------- */
+input[type="file"]{
+  display:block;
+  width:100%;
+  padding:12px 18px;
+  margin-bottom:22px;
+  background:var(--lv-cream);
+  border:1px solid var(--lv-beige);
+  border-radius:8px;
+  font-size:.95rem;
+  cursor:pointer;
+  box-shadow:
+    inset 2px 2px 4px rgba(0,0,0,.07),
+    inset -2px -2px 4px rgba(255,255,255,.6);
+}
+input[type="file"]:focus-visible{
+  outline:2px solid var(--lv-gold);
+  outline-offset:2px;
+}
+
+/* ---------- CONTENEDOR BOTONES ---------- */
+.mt-3{
+  display:flex;
+  gap:16px;
+  justify-content:center;
+  margin-top:30px;
+}
+
+/* ---------- BOTÓN PRIMARY (Actualizar) ---------- */
+.btn-primary{
+  background:var(--lv-gold);
+  color:var(--lv-white);
+  border:none;
+  padding:14px 40px;
+  border-radius:8px;
+  font-size:.9rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:500;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,.12);
+  transition:background .3s,transform .2s,box-shadow .2s;
+}
+.btn-primary:hover{
+  background:var(--lv-tan);
+  transform:translateY(-3px);
+  box-shadow:0 8px 18px rgba(0,0,0,.14);
+}
+
+/* ---------- BOTÓN SECONDARY (Cancelar) ---------- */
+.btn-secondary{
+  background:var(--lv-dark);
+  color:var(--lv-white);
+  border:none;
+  padding:14px 40px;
+  border-radius:8px;
+  font-size:.9rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:500;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:background .3s;
+}
+.btn-secondary:hover{background:#000;}
